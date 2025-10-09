@@ -1,11 +1,150 @@
-<!doctype html>
-<html>
-  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>vedantcopyright— Portfolio</title>
-  </head>
-  <body>
-    <h1>Your Name</h1>
-    <p>One-line bio. <a href="vedantchoudhari121208@gmail.com">you@example.com</a></p>
-    <section><h2>Projects</h2><ul><li>Project A — short line</li><li>Project B — short line</li></ul></section>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedant Choudhari - Portfolio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FFFACD; /* Lemon Chiffon - light yellow */
+            color: #333;
+        }
+        header {
+            background-color: #FFFFF0; /* Ivory - off-white */
+            color: #333;
+            padding: 1em 0;
+            text-align: center;
+            border-bottom: 2px solid #FFD700; /* Gold */
+        }
+        nav {
+            background-color: #FFD700; /* Gold */
+            padding: 0.5em 0;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0 1em;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #FFD700;
+            margin-bottom: 15px;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .project-card {
+            border: 1px solid #eee;
+            padding: 15px;
+            text-align: center;
+            background-color: #FFFACD;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .project-card img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #FFFFF0;
+            color: #333;
+            margin-top: 30px;
+            border-top: 2px solid #FFD700;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Vedant Choudhari</h1>
+        <p>Full Stack Developer | AI Enthusiast | Your Tagline Here</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container">
+        <section id="about" class="profile-section">
+            <h2>About Me</h2>
+            <!-- You can add your profile image here. Replace 'your-profile-image.jpg' with the actual path to your image -->
+            <img src="your-profile-image.jpg" alt="Vedant Choudhari Profile" class="profile-image">
+            <p>Hello! I'm Vedant Choudhari, a passionate developer with an interest in building exciting projects. I'm always eager to learn and grow in the tech world. Welcome to my portfolio!</p>
+            <p>You can find more about my work on my <a href="https://vedantcopyright.github.io" target="_blank">GitHub Profile</a>.</p>
+        </section>
+
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="project-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <!-- Replace 'project1.jpg' with your image -->
+                    <img src="project1.jpg" alt="Project 1">
+                    <h3>Project Title One</h3>
+                    <p>A brief description of your first project. Talk about what it does and technologies used.</p>
+                    <a href="#" target="_blank">View Project</a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <!-- Replace 'project2.jpg' with your image -->
+                    <img src="project2.jpg" alt="Project 2">
+                    <h3>Project Title Two</h3>
+                    <p>A brief description of your second project. Highlight its features and your role.</p>
+                    <a href="#" target="_blank">View Project</a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <!-- Replace 'project3.jpg' with your image -->
+                    <img src="project3.jpg" alt="Project 3">
+                    <h3>Project Title Three</h3>
+                    <p>A brief description of your third project. Share what you learned from it.</p>
+                    <a href="#" target="_blank">View Project</a>
+                </div>
+                <!-- Add more project cards as needed -->
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <p>Feel free to reach out to me!</p>
+            <p>Email: <a href="mailto:vedantchoudhari121208@gmail.com">vedantchoudhari121208@gmail.com</a></p>
+            <p>GitHub: <a href="https://github.com/vedantcopyright" target="_blank">vedantcopyright</a></p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Vedant Choudhari. All rights reserved.</p>
+    </footer>
+
+</body>
 </html>
