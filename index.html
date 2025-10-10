@@ -1,186 +1,149 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vedant's YouTube Journey - Agriculture with Vedant</title>
-    <!-- Link to your CSS file for professional styling -->
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts for aesthetic typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Vedant Choudhari - Portfolio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FFFACD; /* Lemon Chiffon - light yellow */
+            color: #333;
+        }
+        header {
+            background-color: #FFFFF0; /* Ivory - off-white */
+            color: #333;
+            padding: 1em 0;
+            text-align: center;
+            border-bottom: 2px solid #FFD700; /* Gold */
+        }
+        nav {
+            background-color: #FFD700; /* Gold */
+            padding: 0.5em 0;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0 1em;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #FFD700;
+            margin-bottom: 15px;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .project-card {
+            border: 1px solid #eee;
+            padding: 15px;
+            text-align: center;
+            background-color: #FFFACD;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .project-card img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #FFFFF0;
+            color: #333;
+            margin-top: 30px;
+            border-top: 2px solid #FFD700;
+        }
+    </style>
 </head>
 <body>
+
     <header>
-        <div class="container">
-            <h1 class="logo">Vedant's YouTube Journey</h1>
-            <nav>
-                <ul>
-                    <li><a href="#hero">Home</a></li>
-                    <li><a href="#about">About Me</a></li>
-                    <li><a href="#videos">My Videos</a></li>
-                    <li><a href="#gallery">Gallery</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
+        <h1>Vedant Choudhari</h1>
+        <p>Full Stack Developer | AI Enthusiast | Your Tagline Here</p>
     </header>
 
-    <section id="hero" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h2>Welcome to my Agricultural YouTube World!</h2>
-                    <p>Sharing knowledge and passion for agriculture. Join me on my journey!</p>
-                    <a href="https://youtube.com/@agriculturewithvedant?si=6k7foCU5ZWOz2a0Z" target="_blank" class="btn youtube-btn">
-                        <i class="fab fa-youtube"></i> Visit My Channel
-                    </a>
-                </div>
-                <div class="hero-image">
-                    <!-- Placeholder for your hero image -->
-                    <!-- To add your image, uncomment the line below and replace 'images/hero-vedant.jpg' with your image path -->
-                    <!-- <img src="images/hero-vedant.jpg" alt="Vedant working in agriculture"> -->
-                </div>
-            </div>
-        </div>
-    </section>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-    <section id="about" class="about-me">
-        <div class="container">
-            <h3>About My Journey</h3>
-            <p>Hello! I'm Vedant, an agriculture student with a deep passion for sustainable farming, innovative techniques, and sharing knowledge. My YouTube channel, "Agriculture with Vedant," is where I document my learning, experiments, and insights into the fascinating world of agriculture. From crop science to modern farming practices, I aim to create engaging and informative content for fellow enthusiasts and aspiring agriculturists.</p>
-            <p>My journey began with a simple desire to connect with others who share my interest. Through my videos, I strive to simplify complex topics, showcase practical applications, and inspire a new generation to appreciate and contribute to the agricultural sector.</p>
-            <div class="stats">
-                <div class="stat-item">
-                    <h4>Subscribers</h4>
-                    <p data-target="1000">0</p> <!-- Data-target for JavaScript counter animation -->
-                </div>
-                <div class="stat-item">
-                    <h4>Videos Uploaded</h4>
-                    <p data-target="50">0</p>
-                </div>
-                <div class="stat-item">
-                    <h4>Total Views</h4>
-                    <p data-target="10000">0</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="container">
+        <section id="about" class="profile-section">
+            <h2>About Me</h2>
+            <!-- You can add your profile image here. Replace 'your-profile-image.jpg' with the actual path to your image -->
+            <img src="https://github.com/vedantcopyright/vedantcopyright.github.io/blob/main/profile.jpg?raw=true" alt="Vedant Choudhari Profile" class="profile-image">
+            <p>Hello! I'm Vedant Choudhari, a passionate developer with an interest in building exciting projects. I'm always eager to learn and grow in the tech world. Welcome to my portfolio!</p>
+            <p>You can find more about my work on my <a href="https://vedantcopyright.github.io" target="_blank">GitHub Profile</a>.</p>
+        </section>
 
-    <section id="videos" class="my-videos">
-        <div class="container">
-            <h3>My Latest Videos</h3>
-            <div class="video-grid">
-                <!-- Video 1: Replace 'dQw4w9WgXcQ' with your actual YouTube video ID -->
-                <div class="video-item">
-                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <h4>Introduction to Organic Farming</h4>
-                    <p>Learn the basics of organic farming and its benefits for the environment.</p>
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="project-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <!-- Replace 'project1.jpg' with your image -->
+                    <img src="project1.jpg" alt="Project 1">
+                    <h3>Project Title One</h3>
+                    <p>A brief description of your first project. Talk about what it does and technologies used.</p>
+                    <a href="#" target="_blank">View Project</a>
                 </div>
-                <!-- Video 2: Replace 'another_video_id' with your actual YouTube video ID -->
-                <div class="video-item">
-                    <iframe src="https://www.youtube.com/embed/another_video_id" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <h4>Understanding Soil Health</h4>
-                    <p>A deep dive into soil composition, nutrients, and how to maintain healthy soil.</p>
-                </div>
-                <!-- Video 3: Replace 'yet_another_video_id' with your actual YouTube video ID -->
-                <div class="video-item">
-                    <iframe src="https://www.youtube.com/embed/yet_another_video_id" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <h4>Modern Irrigation Techniques</h4>
-                    <p>Exploring efficient irrigation methods for sustainable water usage in agriculture.</p>
-                </div>
-                <!-- Add more video items here by copying and pasting the .video-item div -->
-            </div>
-            <a href="https://youtube.com/@agriculturewithvedant?si=6k7foCU5ZWOz2a0Z" target="_blank" class="btn view-all-btn">View All Videos</a>
-        </div>
-    </section>
 
-    <section id="gallery" class="image-gallery">
-        <div class="container">
-            <h3>My Agricultural Moments</h3>
-            <div class="gallery-grid">
-                <!-- Gallery Item 1: Replace 'images/gallery-image1.jpg' with your image path -->
-                <div class="gallery-item">
-                    <img src="images/gallery-image1.jpg" alt="Description of Image 1">
-                    <div class="gallery-overlay">
-                        <h5>Harvesting Season</h5>
-                    </div>
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <!-- Replace 'project2.jpg' with your image -->
+                    <img src="project2.jpg" alt="Project 2">
+                    <h3>Project Title Two</h3>
+                    <p>A brief description of your second project. Highlight its features and your role.</p>
+                    <a href="#" target="_blank">View Project</a>
                 </div>
-                <!-- Gallery Item 2 -->
-                <div class="gallery-item">
-                    <img src="images/gallery-image2.jpg" alt="Description of Image 2">
-                    <div class="gallery-overlay">
-                        <h5>Field Research</h5>
-                    </div>
-                </div>
-                <!-- Gallery Item 3 -->
-                <div class="gallery-item">
-                    <img src="images/gallery-image3.jpg" alt="Description of Image 3">
-                    <div class="gallery-overlay">
-                        <h5>Sustainable Practices</h5>
-                    </div>
-                </div>
-                <!-- Gallery Item 4 -->
-                <div class="gallery-item">
-                    <img src="images/gallery-image4.jpg" alt="Description of Image 4">
-                    <div class="gallery-overlay">
-                        <h5>Crop Diversity</h5>
-                    </div>
-                </div>
-                <!-- Add more gallery items here by copying and pasting the .gallery-item div -->
-            </div>
-        </div>
-    </section>
 
-    <section id="contact" class="contact-me">
-        <div class="container">
-            <h3>Get in Touch</h3>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <p><i class="fas fa-envelope"></i> Email: <a href="mailto:vedantchoudhari121208@gmail.com">vedantchoudhari121208@gmail.com</a></p>
-                    <p><i class="fab fa-github"></i> GitHub: <a href="https://vedantcopyright.github.io" target="_blank">vedantcopyright</a></p>
-                    <p><i class="fab fa-youtube"></i> YouTube: <a href="https://youtube.com/@agriculturewithvedant?si=6k7foCU5ZWOz2a0Z" target="_blank">Agriculture with Vedant</a></p>
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <!-- Replace 'project3.jpg' with your image -->
+                    <img src="project3.jpg" alt="Project 3">
+                    <h3>Project Title Three</h3>
+                    <p>A brief description of your third project. Share what you learned from it.</p>
+                    <a href="#" target="_blank">View Project</a>
                 </div>
-                <form class="contact-form">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <textarea placeholder="Your Message" rows="5" required></textarea>
-                    <button type="submit" class="btn">Send Message</button>
-                </form>
+                <!-- Add more project cards as needed -->
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2023 Vedant's YouTube Journey. All rights reserved.</p>
-            <div class="social-links">
-                <a href="https://github.com/vedantcopyright" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://youtube.com/@agriculturewithvedant?si=6k7foCU5ZWOz2a0Z" target="_blank"><i class="fab fa-youtube"></i></a>
-                <!-- Add other social media links as needed -->
-            </div>
-        </div>
-    </footer>
-
-    <!-- YouTube Pop-up Animation -->
-    <div class="youtube-popup" id="youtubePopup">
-        <div class="popup-content">
-            <span class="close-btn" id="closePopupBtn">&times;</span>
-            <p>Subscribe to my channel for more agricultural insights!</p>
-            <a href="https://youtube.com/@agriculturewithvedant?si=6k7foCU5ZWOz2a0Z" target="_blank" class="btn popup-subscribe-btn">
-                <i class="fab fa-youtube"></i> Subscribe Now!
-            </a>
-        </div>
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <p>Feel free to reach out to me!</p>
+            <p>Email: <a href="mailto:vedantchoudhari121208@gmail.com">vedantchoudhari121208@gmail.com</a></p>
+            <p>GitHub: <a href="https://github.com/vedantcopyright" target="_blank">vedantcopyright</a></p>
+        </section>
     </div>
 
-    <!-- Scroll to Top Button -->
-    <button onclick="scrollToTop()" id="scrollToTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+    <footer>
+        <p>&copy; 2023 Vedant Choudhari. All rights reserved.</p>
+    </footer>
 
-    <!-- Firebase SDK (place at the end of body) -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
-    <!-- Link to your JavaScript file -->
-    <script src="script.js"></script>
 </body>
 </html>
