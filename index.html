@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vedant's YouTube Journey - Agriculture with Vedant</title>
+    <!-- Link to your CSS file -->
     <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for aesthetic typography -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
@@ -35,7 +38,8 @@
                     </a>
                 </div>
                 <div class="hero-image">
-                    
+                    <!-- You can add an image here. Example: -->
+                    <!-- <img src="images/vedant-agriculture.jpg" alt="Vedant in an agricultural setting"> -->
                 </div>
             </div>
         </div>
@@ -49,7 +53,7 @@
             <div class="stats">
                 <div class="stat-item">
                     <h4>Subscribers</h4>
-                    <p data-target="1000">0</p>
+                    <p data-target="1000">0</p> <!-- Data-target for JavaScript counter animation -->
                 </div>
                 <div class="stat-item">
                     <h4>Videos Uploaded</h4>
@@ -67,7 +71,7 @@
         <div class="container">
             <h3>My Latest Videos</h3>
             <div class="video-grid">
-                <!-- Video 1 -->
+                <!-- Video 1 - Replace 'dQw4w9WgXcQ' with your actual YouTube video ID -->
                 <div class="video-item">
                     <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     <h4>Introduction to Organic Farming</h4>
@@ -85,7 +89,7 @@
                     <h4>Modern Irrigation Techniques</h4>
                     <p>Exploring efficient irrigation methods for sustainable water usage in agriculture.</p>
                 </div>
-                <!-- Add more video items as needed -->
+                <!-- Add more video items here by copying and pasting the .video-item div -->
             </div>
             <a href="https://youtube.com/@agriculturewithvedant?si=6k7foCU5ZWOz2a0Z" target="_blank" class="btn view-all-btn">View All Videos</a>
         </div>
@@ -95,11 +99,35 @@
         <div class="container">
             <h3>My Agricultural Moments</h3>
             <div class="gallery-grid">
-                
-                
-                
-                
-                
+                <!-- Gallery Item 1 - Replace 'path/to/your/image1.jpg' with your image path -->
+                <div class="gallery-item">
+                    <img src="images/gallery-image1.jpg" alt="Description of Image 1">
+                    <div class="gallery-overlay">
+                        <h5>Harvesting Season</h5>
+                    </div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item">
+                    <img src="images/gallery-image2.jpg" alt="Description of Image 2">
+                    <div class="gallery-overlay">
+                        <h5>Field Research</h5>
+                    </div>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item">
+                    <img src="images/gallery-image3.jpg" alt="Description of Image 3">
+                    <div class="gallery-overlay">
+                        <h5>Sustainable Practices</h5>
+                    </div>
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item">
+                    <img src="images/gallery-image4.jpg" alt="Description of Image 4">
+                    <div class="gallery-overlay">
+                        <h5>Crop Diversity</h5>
+                    </div>
+                </div>
+                <!-- Add more gallery items here by copying and pasting the .gallery-item div -->
             </div>
         </div>
     </section>
@@ -134,9 +162,10 @@
         </div>
     </footer>
 
-    <div class="youtube-popup">
+    <!-- YouTube Pop-up Animation -->
+    <div class="youtube-popup" id="youtubePopup">
         <div class="popup-content">
-            <span class="close-btn">&times;</span>
+            <span class="close-btn" id="closePopupBtn">&times;</span>
             <p>Subscribe to my channel for more agricultural insights!</p>
             <a href="https://youtube.com/@agriculturewithvedant?si=6k7foCU5ZWOz2a0Z" target="_blank" class="btn popup-subscribe-btn">
                 <i class="fab fa-youtube"></i> Subscribe Now!
@@ -144,8 +173,13 @@
         </div>
     </div>
 
+    <!-- Scroll to Top Button -->
+    <button onclick="scrollToTop()" id="scrollToTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Firebase SDK (place at the end of body) -->
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <!-- Link to your JavaScript file -->
     <script src="script.js"></script>
 </body>
 </html>
