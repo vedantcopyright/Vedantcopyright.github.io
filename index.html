@@ -3,148 +3,744 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vedant Choudhari - Portfolio</title>
+    <title>Vedant Chaudhari - Agriculture Student</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        body {
-            font-family: DIGITALT, sans-serif;
+        :root {
+            --navy-blue: #0d1b2a;
+            --white: #ffffff;
+            --accent-blue: #1d9cf9;
+            --agriculture-green: #35c76f;
+            --text-color: var(--navy-blue);
+            --bg-color: var(--white);
+            --card-bg: var(--white);
+            --border-color: #e0e0e0;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-hover: rgba(0, 0, 0, 0.15);
+            --transition-speed: 0.3s ease-in-out;
+        }
+
+        [data-theme='dark'] {
+            --text-color: var(--white);
+            --bg-color: #1a2a3a;
+            --card-bg: var(--navy-blue);
+            --border-color: #2c3e50;
+            --shadow-light: rgba(255, 255, 255, 0.08);
+            --shadow-hover: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
             margin: 0;
             padding: 0;
-            background-color: #FFCDD3; /* Lemon Chiffon - light yellow */
-            color: #333;
+            box-sizing: border-box;
         }
-        header {
-            background-color: #FCE6B8; /* Ivory - off-white */
-            color: #333;
-            padding: 1em 0;
-            text-align: center;
-            border-bottom: 2px solid #2C2682; /* Gold */
+
+        html {
+            scroll-behavior: smooth;
         }
-        nav {
-            background-color: #FFD700; /* Gold */
-            padding: 0.5em 0;
-            text-align: center;
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
         }
-        nav a {
-            color: white;
-            text-decoration: none;
-            padding: 0 1em;
-            font-weight: bold;
-        }
-        nav a:hover {
-            text-decoration: underline;
-        }
+
         .container {
-            width: 80%;
-            margin: 20px auto;
-            background-color: white;
-            padding: 20px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
-        .profile-section {
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--bg-color);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item {
+            margin-left: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            position: relative;
+            transition: color var(--transition-speed);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-blue);
+            transition: width var(--transition-speed);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-left: 30px;
+            transition: transform 0.5s ease, color var(--transition-speed);
+        }
+        .theme-toggle:hover {
+            color: var(--accent-blue);
+        }
+        .theme-toggle.rotate {
+            transform: rotate(180deg);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
             text-align: center;
+            margin-bottom: 60px;
+            color: var(--accent-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: calc(100vh - 80px); /* Adjust based on navbar height */
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .hero h1 span {
+            color: var(--accent-blue);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-color);
             margin-bottom: 30px;
+            min-height: 2.8em; /* To prevent layout shift during typing animation */
         }
-        .profile-image {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
+        
+        .typewriter span {
+            border-right: 2px solid var(--accent-blue);
+            padding-right: 5px;
+            animation: blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-blue); }
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            max-width: 500px;
+        }
+
+        .smartphone-frame {
+            position: relative;
+            width: 320px; /* Standard smartphone width */
+            height: 640px; /* Standard smartphone height */
+            background-color: #000;
+            border-radius: 40px;
+            box-shadow: 0 15px 30px var(--shadow-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 10px solid var(--navy-blue);
+            transition: border-color var(--transition-speed);
+        }
+
+        .smartphone-screen {
+            width: calc(100% - 20px);
+            height: calc(100% - 20px);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slider-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            border: 4px solid #5A37DB;
-            margin-bottom: 15px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
         }
-        .project-grid {
+
+        .slider-image.active {
+            opacity: 1;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--white);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            border: 2px solid var(--navy-blue);
+        }
+        [data-theme='dark'] .dot {
+            border-color: var(--white);
+        }
+
+        .dot.active {
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        .info-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px var(--shadow-light);
+            text-align: center;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .info-card h3 {
+            font-size: 1.4rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-color);
+            word-break: break-all; /* Ensures email doesn't overflow */
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow-hover);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
         }
+
+        .skill-tag {
+            background-color: var(--card-bg);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--agriculture-green);
+            box-shadow: 0 4px 10px var(--shadow-light);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px var(--shadow-hover);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
         .project-card {
-            border: 1px solid #eee;
-            padding: 15px;
-            text-align: center;
-            background-color: #FFFACD;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px var(--shadow-light);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
-        .project-card img {
-            max-width: 100%;
-            height: auto;
-            margin-bottom: 10px;
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow-hover);
         }
-        footer {
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            font-size: 1rem;
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
             text-align: center;
-            padding: 20px;
-            background-color: #FFFFF0;
-            color: #333;
-            margin-top: 30px;
-            border-top: 2px solid #FFD700;
+        }
+
+        .contact-details p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .contact-details a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-speed);
+        }
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--agriculture-green);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+            box-shadow: 0 5px 15px rgba(53, 199, 111, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #2b9e59;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(53, 199, 111, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-menu {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-item {
+                margin: 0 15px;
+            }
+            .theme-toggle {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                min-height: auto;
+                padding-top: 80px;
+                padding-bottom: 80px;
+            }
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .hero-image {
+                max-width: 100%;
+            }
+            .smartphone-frame {
+                width: 280px;
+                height: 560px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+            .nav-menu {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-item {
+                margin: 0;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .smartphone-frame {
+                width: 250px;
+                height: 500px;
+            }
+            .skill-tag {
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
         }
     </style>
 </head>
 <body>
-
-    <header>
-        <h1>Vedant Choudhari</h1>
-        <p>Full knowledgeable | YouTube expert | fully management</p>
-    </header>
-
-    <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="navbar-brand">Vedant Chaudhari</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                <li class="nav-item">
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
     </nav>
 
-    <div class="container">
-        <section id="about" class="profile-section">
-            <h2>About Me</h2>
-            <!-- You can add your profile image here. Replace 'your-profile-image.jpg' with the actual path to your image -->
-            <img src="https://i.ibb.co/TMppWP9w/IMG-20250516-214338831.jpg" alt="Vedant Choudhari Profile" class="profile-image">
-            <p>Hello! I'm Vedant Choudhari, a passionate developer with an interest in building exciting projects. I'm always eager to learn and grow in the tech world. Welcome to my portfolio!</p>
-            <p>You can find more about my work on my <a href="https://vedantcopyright.github.io" target="_blank">GitHub Profile</a>.</p>
-        </section>
-
-        <section id="projects">
-            <h2>My Projects</h2>
-            <div class="project-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <!-- Replace 'project1.jpg' with your image -->
-                    <img src="https://i.ibb.co/zVk3hR7P/images.png" alt="Project 1">
-                    <h3>Project Title One</h3>
-                    <p>A brief description of your first project. Talk about what it does and technologies used.</p>
-                    <a href="#" target="_blank">View Project</a>
+    <section id="hero" class="hero container">
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Vedant Pradeep Chaudhari</span></h1>
+            <p class="typewriter">Aspirant preparing for German Agriculture Trainee Pathway focusing on sustainable farming.</p>
+        </div>
+        <div class="hero-image">
+            <div class="smartphone-frame">
+                <div class="smartphone-screen">
+                    <div class="slider-wrapper">
+                        <img src="https://via.placeholder.com/300x600/35c76f/FFFFFF?text=Agriculture+1" alt="Agriculture Image 1" class="slider-image active">
+                        <img src="https://via.placeholder.com/300x600/1d9cf9/FFFFFF?text=Agriculture+2" alt="Agriculture Image 2" class="slider-image">
+                        <img src="https://via.placeholder.com/300x600/0d1b2a/FFFFFF?text=Agriculture+3" alt="Agriculture Image 3" class="slider-image">
+                    </div>
                 </div>
-
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <!-- Replace 'project2.jpg' with your image -->
-                    <img src="project2.jpg" alt="Project 2">
-                    <h3>Project Title Two</h3>
-                    <p>A brief description of your second project. Highlight its features and your role.</p>
-                    <a href="#" target="_blank">View Project</a>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <!-- Replace 'project3.jpg' with your image -->
-                    <img src="project3.jpg" alt="Project 3">
-                    <h3>Project Title Three</h3>
-                    <p>A brief description of your third project. Share what you learned from it.</p>
-                    <a href="#" target="_blank">View Project</a>
-                </div>
-                <!-- Add more project cards as needed -->
             </div>
-        </section>
+            <div class="slider-dots">
+                <div class="dot active" data-index="0"></div>
+                <div class="dot" data-index="1"></div>
+                <div class="dot" data-index="2"></div>
+            </div>
+        </div>
+    </section>
 
-        <section id="contact">
-            <h2>Contact Me!</h2>
-            <p>Feel free to reach out to me!</p>
-            <p>Email: <a href="mailto:vedantchoudhari121208@gmail.com">vedantchoudhari121208@gmail.com</a></p>
-            <p>GitHub: <a href="https://github.com/vedantcopyright" target="_blank">vedantcopyright</a></p>
-        </section>
-    </div>
+    <section id="about" class="about container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p class="about-text">
+                Hello! I'm Vedant Pradeep Chaudhari, a passionate agriculture student dedicated to exploring innovative and sustainable farming practices. My journey has led me to prepare for the German Ausbildung, a prestigious agriculture trainee pathway. I aim to gain practical, hands-on experience and contribute to the future of eco-friendly agriculture, focusing on techniques that promote environmental health and food security.
+            </p>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>Age</h3>
+                    <p>16</p>
+                </div>
+                <div class="info-card">
+                    <h3>City</h3>
+                    <p>Nagpur, India</p>
+                </div>
+                <div class="info-card">
+                    <h3>Email</h3>
+                    <p>vedantchoudhari121208@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2023 Vedant Choudhari. All rights reserved.</p>
+    <section id="skills" class="skills container">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-grid">
+            <span class="skill-tag">Crop Science</span>
+            <span class="skill-tag">Soil Testing</span>
+            <span class="skill-tag">Irrigation Management</span>
+            <span class="skill-tag">Sustainable Farming Planning</span>
+            <span class="skill-tag">Basic German (A1-A2)</span>
+        </div>
+    </section>
+
+    <section id="projects" class="projects container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>Local Crop Yield Optimization Study</h3>
+                <p>Conducted a detailed analysis of local soil conditions and crop cycles to recommend optimal fertilization and irrigation schedules, leading to a noticeable increase in yield for participating farms. Focused on resource efficiency.</p>
+            </div>
+            <div class="project-card">
+                <h3>Composting & Waste Management Initiative</h3>
+                <p>Designed and implemented a small-scale organic composting system for garden waste, converting biological waste into nutrient-rich soil amendments. Educated peers on the benefits of sustainable waste practices.</p>
+            </div>
+            <div class="project-card">
+                <h3>Introduction to German Agricultural Terms</h3>
+                <p>Developed a personal vocabulary and phrasebook focused on key German terms used in agriculture, aiding in preparation for the German Ausbildung and practical communication within a professional farming environment.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact container">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="contact-content">
+            <div class="contact-details">
+                <p>Email: <a href="mailto:vedantchoudhari121208@gmail.com">vedantchoudhari121208@gmail.com</a></p>
+                <p>Phone: +91 8805406711</p>
+            </div>
+            <a href="https://drive.google.com/file/d/1RqvMAjgAFPAenXTM5HjQusbi_BTNqkDX/view?usp=drivesdk" target="_blank" class="btn-primary">Download CV</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        © 2025 Vedant Pradeep Chaudhari. All Rights Reserved.
     </footer>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dark Mode Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                themeToggle.classList.add('rotate');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                themeToggle.classList.remove('rotate');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                let theme = document.documentElement.getAttribute('data-theme');
+                if (theme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+                themeToggle.classList.toggle('rotate');
+            });
+
+            // Typewriter Effect
+            const typewriterText = document.querySelector('.typewriter');
+            const textToType = typewriterText.textContent;
+            typewriterText.textContent = ''; // Clear original text
+            let charIndex = 0;
+
+            function typeWriter() {
+                if (charIndex < textToType.length) {
+                    typewriterText.innerHTML = textToType.substring(0, charIndex + 1) + '<span class="typed-cursor"></span>';
+                    charIndex++;
+                    setTimeout(typeWriter, 70); // Typing speed
+                } else {
+                    typewriterText.querySelector('.typed-cursor').style.animation = 'none'; // Stop cursor blink after typing
+                }
+            }
+            typeWriter();
+
+            // Image Slider
+            const sliderImages = document.querySelectorAll('.slider-image');
+            const sliderDots = document.querySelectorAll('.dot');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                sliderImages.forEach((img, i) => {
+                    img.classList.remove('active');
+                    sliderDots[i].classList.remove('active');
+                });
+                sliderImages[index].classList.add('active');
+                sliderDots[index].classList.add('active');
+                currentSlide = index;
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % sliderImages.length;
+                showSlide(currentSlide);
+            }
+
+            sliderDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    showSlide(parseInt(dot.dataset.index));
+                });
+            });
+
+            setInterval(nextSlide, 3000); // Change image every 3 seconds
+
+            // Scroll Reveal Animation
+            const sections = document.querySelectorAll('section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
 </body>
 </html>
