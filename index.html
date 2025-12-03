@@ -636,111 +636,784 @@
         <div class="contact-content">
             <div class="contact-details">
                 <p>Email: <a href="mailto:vedantchoudhari121208@gmail.com">vedantchoudhari121208@gmail.com</a></p>
-                <p>Phone: +91 8805406711</p>
-            </div>
-            <a href="https://drive.google.com/file/d/1RqvMAjgAFPAenXTM5HjQusbi_BTNqkDX/view?usp=drivesdk" target="_blank" class="btn-primary">Download CV</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedant Choudhari | Agriculture Portfolio</title>
+
+  <style>
+    /* ===== Base reset ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: #05080c;
+      --bg-gradient-1: #0b1724;
+      --bg-gradient-2: #05140e;
+      --glass-bg: rgba(15, 23, 42, 0.7);
+      --glass-soft: rgba(15, 23, 42, 0.55);
+      --border-soft: rgba(148, 163, 184, 0.45);
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.18);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --transition-fast: 0.18s ease;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.05), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.08), transparent 60%),
+        linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2));
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== Layout ===== */
+
+    .shell {
+      width: 100%;
+      max-width: 1120px;
+      position: relative;
+    }
+
+    .shell::before,
+    .shell::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      mix-blend-mode: soft-light;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.34) 0, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.3) 0, transparent 60%);
+      z-index: -1;
+    }
+
+    .glass-wrap {
+      border-radius: 32px;
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.92));
+      box-shadow: var(--shadow-soft);
+      padding: 22px 22px 26px;
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+    }
+
+    @media (max-width: 768px) {
+      .glass-wrap {
+        padding: 18px 16px 22px;
+        border-radius: 24px;
+      }
+    }
+
+    /* ===== Header / Nav ===== */
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #22c55e 42%, #064e3b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #022c22;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.9);
+    }
+
+    .brand-text-main {
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .brand-text-sub {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .nav-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: default;
+    }
+
+    .nav-link-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: var(--transition-fast);
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--accent);
+      background: rgba(22, 163, 74, 0.12);
+      color: #bbf7d0;
+    }
+
+    @media (max-width: 640px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* ===== Main layout ===== */
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ===== Left: Hero card ===== */
+
+    .hero-card {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--glass-bg), var(--glass-soft));
+      border: 1px solid var(--border-soft);
+      padding: 20px 20px 18px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(34, 197, 94, 0.26), transparent 55%),
+        radial-gradient(circle at 80% 0, rgba(56, 189, 248, 0.2), transparent 55%);
+      opacity: 0.55;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      background: rgba(15, 23, 42, 0.88);
+    }
+
+    .tag--accent {
+      border-color: rgba(34, 197, 94, 0.7);
+      background: rgba(22, 163, 74, 0.12);
+      color: #bbf7d0;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 4vw, 32px);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    .hero-subtitle strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 18px 0 14px;
+      font-size: 13px;
+    }
+
+    .meta-block {
+      min-width: 160px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .meta-value span {
+      color: #bbf7d0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-main);
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #022c22;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .btn-ghost {
+      border-color: rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.1);
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    .hero-note span {
+      color: var(--accent);
+    }
+
+    /* ===== Right: Cards column ===== */
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 14px 14px 12px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .card-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      white-space: nowrap;
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .skill-item {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.8);
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .skill-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .skill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    .skill-level {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+
+    /* Roadmap */
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .timeline-marker {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      margin-top: 3px;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .timeline-body strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .timeline-meta {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+      margin-bottom: 2px;
+    }
+
+    /* Projects */
+
+    .projects {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .project-card {
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.9));
+      padding: 9px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .project-title {
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .project-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #a5f3fc;
+      margin-bottom: 4px;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 5px;
+      font-size: 11px;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #facc15;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .contact-item {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      font-size: 12px;
+    }
+
+    .contact-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+    }
+
+    .contact-value {
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
+    .contact-value a {
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.5);
+    }
+
+    .contact-value a:hover {
+      color: #bbf7d0;
+      border-bottom-color: rgba(34, 197, 94, 0.7);
+    }
+
+    /* Footer quote */
+
+    .footer {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .footer span {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="glass-wrap">
+
+      <!-- Header -->
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-logo">VC</div>
+          <div>
+            <div class="brand-text-main">Agriculture Portfolio</div>
+            <div class="brand-text-sub">Vedant Pradeep Choudhari</div>
+          </div>
         </div>
-    </section>
+        <nav class="nav-links">
+          <div class="nav-pill">Student · Nagpur · India</div>
+          <!-- TODO: replace # with your LinkedIn URL -->
+          <a href="#" class="nav-link-btn" target="_blank" rel="noreferrer">
+            <span>LinkedIn</span> ↗
+          </a>
+        </nav>
+      </header>
 
-    <footer class="footer">
-        © 2025 Vedant Pradeep Chaudhari. All Rights Reserved.
-    </footer>
+      <main class="grid">
+        <!-- Left: Hero -->
+        <section class="hero-card">
+          <div class="hero-inner">
+            <div class="hero-tags">
+              <span class="tag tag--accent">B.Sc. Agriculture Aspirant</span>
+              <span class="tag">Future Agriculture Officer</span>
+              <span class="tag">Interested in Global Agri Careers</span>
+            </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Dark Mode Toggle
-            const themeToggle = document.getElementById('theme-toggle');
-            const currentTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            if (currentTheme === 'dark') {
-                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-                themeToggle.classList.add('rotate');
-            } else {
-                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-                themeToggle.classList.remove('rotate');
-            }
+            <h1 class="hero-title">
+              Vedant <span>Choudhari</span>
+            </h1>
 
-            themeToggle.addEventListener('click', () => {
-                let theme = document.documentElement.getAttribute('data-theme');
-                if (theme === 'dark') {
-                    document.documentElement.setAttribute('data-theme', 'light');
-                    localStorage.setItem('theme', 'light');
-                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('theme', 'dark');
-                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-                }
-                themeToggle.classList.toggle('rotate');
-            });
+            <p class="hero-subtitle">
+              Aspiring <strong>Agriculture Professional</strong> building a strong base
+              in science, farming systems and technology to contribute to
+              <strong>sustainable and modern agriculture</strong> in India and abroad.
+            </p>
 
-            // Typewriter Effect
-            const typewriterText = document.querySelector('.typewriter');
-            const textToType = typewriterText.textContent;
-            typewriterText.textContent = ''; // Clear original text
-            let charIndex = 0;
+            <div class="hero-meta">
+              <div class="meta-block">
+                <div class="meta-label">Current focus</div>
+                <div class="meta-value">
+                  11th–12th (PCB) · Basics of agriculture · English improvement
+                </div>
+              </div>
+              <div class="meta-block">
+                <div class="meta-label">Long-term direction</div>
+                <div class="meta-value">
+                  <span>Agriculture Officer</span> · Agri-technology · International exposure
+                </div>
+              </div>
+            </div>
 
-            function typeWriter() {
-                if (charIndex < textToType.length) {
-                    typewriterText.innerHTML = textToType.substring(0, charIndex + 1) + '<span class="typed-cursor"></span>';
-                    charIndex++;
-                    setTimeout(typeWriter, 70); // Typing speed
-                } else {
-                    typewriterText.querySelector('.typed-cursor').style.animation = 'none'; // Stop cursor blink after typing
-                }
-            }
-            typeWriter();
+            <div class="hero-actions">
+              <!-- TODO: change href to your resume link when ready -->
+              <a href="#" class="btn btn-primary">
+                <span>Download Resume (soon)</span>
+              </a>
 
-            // Image Slider
-            const sliderImages = document.querySelectorAll('.slider-image');
-            const sliderDots = document.querySelectorAll('.dot');
-            let currentSlide = 0;
+              <a href="mailto:vedantchoudhari121208@gmail.com" class="btn btn-ghost">
+                <span>Contact via Email</span>
+              </a>
+            </div>
 
-            function showSlide(index) {
-                sliderImages.forEach((img, i) => {
-                    img.classList.remove('active');
-                    sliderDots[i].classList.remove('active');
-                });
-                sliderImages[index].classList.add('active');
-                sliderDots[index].classList.add('active');
-                currentSlide = index;
-            }
+            <p class="hero-note">
+              Currently focusing on <span>science fundamentals, agriculture awareness,
+              and precision farming concepts</span>, while exploring long-term
+              pathways to build a stable career in agriculture and abroad.
+            </p>
+          </div>
+        </section>
 
-            function nextSlide() {
-                currentSlide = (currentSlide + 1) % sliderImages.length;
-                showSlide(currentSlide);
-            }
+        <!-- Right: Detail cards -->
+        <aside class="right-column">
 
-            sliderDots.forEach(dot => {
-                dot.addEventListener('click', () => {
-                    showSlide(parseInt(dot.dataset.index));
-                });
-            });
+          <!-- Skills -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Core skills & interests</h2>
+              <div class="card-pill">Learning · In progress</div>
+            </div>
 
-            setInterval(nextSlide, 3000); // Change image every 3 seconds
+            <div class="skills-grid">
+              <div class="skill-item">
+                <div class="skill-label">
+                  <div class="skill-dot"></div>
+                  <span>Crop production basics</span>
+                </div>
+                <div class="skill-level">foundation</div>
+              </div>
 
-            // Scroll Reveal Animation
-            const sections = document.querySelectorAll('section');
+              <div class="skill-item">
+                <div class="skill-label">
+                  <div class="skill-dot"></div>
+                  <span>Soil & nutrient awareness</span>
+                </div>
+                <div class="skill-level">growing</div>
+              </div>
 
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
+              <div class="skill-item">
+                <div class="skill-label">
+                  <div class="skill-dot"></div>
+                  <span>Sustainable farming mindset</span>
+                </div>
+                <div class="skill-level">strong</div>
+              </div>
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
+              <div class="skill-item">
+                <div class="skill-label">
+                  <div class="skill-dot"></div>
+                  <span>Agri-technology interest</span>
+                </div>
+                <div class="skill-level">high</div>
+              </div>
 
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-        });
-    </script>
-</body>
-</html>
+              <div class="skill-item">
+                <div class="skill-label">
+                  <div class="skill-dot"></div>
+                  <span>Farm management basics</span>
+                </div>
+                <div class="skill-level">early</div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-label">
+                  <div class="skill-dot"></div>
+                  <span>English & communication</span>
+                </div>
+                <div class="skill-level">improving</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Roadmap -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Roadmap & direction</h2>
+              <div class="card-pill">2025 → future</div>
+            </div>
+
+            <div class="timeline">
+              <div class="timeline-row">
+                <div class="timeline-marker"></div>
+                <div class="timeline-body">
+                  <div class="timeline-meta">Now · Student</div>
+                  <strong>Strengthen 11th & 12th (PCB) foundation</strong>
+                  Focus on understanding science clearly to support future
+                  agriculture studies and exams.
+                </div>
+              </div>
+
+              <div class="timeline-row">
+                <div class="timeline-marker"></div>
+                <div class="timeline-body">
+                  <div class="timeline-meta">Next step</div>
+                  <strong>Pursue B.Sc. Agriculture</strong>
+                  Build knowledge in crop science, soil, irrigation, agribusiness
+                  and farm mechanisation with a clear career strategy.
+                </div>
+              </div>
+
+              <div class="timeline-row">
+                <div class="timeline-marker"></div>
+                <div class="timeline-body">
+                  <div class="timeline-meta">During degree</div>
+                  <strong>Internships & on-ground experience</strong>
+                  Look for farm visits, agri-startups, research exposure and
+                  projects connected to precision and smart farming.
+                </div>
+              </div>
+
+              <div class="timeline-row">
+                <div class="timeline-marker"></div>
+                <div class="timeline-body">
+                  <div class="timeline-meta">Long-term</div>
+                  <strong>Competitive exams & global opp
