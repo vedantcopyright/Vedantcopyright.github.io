@@ -1,781 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vedant Choudhari | Agriculture Portfolio</title>
-
-  <style>
-    /* ===== Base reset ===== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg-dark: #05080c;
-      --bg-gradient-1: #0b1724;
-      --bg-gradient-2: #05140e;
-      --glass-bg: rgba(15, 23, 42, 0.7);
-      --glass-soft: rgba(15, 23, 42, 0.55);
-      --border-soft: rgba(148, 163, 184, 0.45);
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.18);
-      --text-main: #e5e7eb;
-      --text-muted: #9ca3af;
-      --radius-lg: 24px;
-      --radius-md: 18px;
-      --radius-pill: 999px;
-      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.65);
-      --transition-fast: 0.18s ease;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        sans-serif;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.05), transparent 55%),
-        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.08), transparent 60%),
-        linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2));
-      color: var(--text-main);
-      -webkit-font-smoothing: antialiased;
-      display: flex;
-      justify-content: center;
-      padding: 32px 16px;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* ===== Layout ===== */
-
-    .shell {
-      width: 100%;
-      max-width: 1120px;
-      position: relative;
-    }
-
-    .shell::before,
-    .shell::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.28;
-      mix-blend-mode: soft-light;
-      background-image:
-        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.34) 0, transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.3) 0, transparent 60%);
-      z-index: -1;
-    }
-
-    .glass-wrap {
-      border-radius: 32px;
-      border: 1px solid rgba(148, 163, 184, 0.38);
-      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.92));
-      box-shadow: var(--shadow-soft);
-      padding: 22px 22px 26px;
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-    }
-
-    @media (max-width: 768px) {
-      .glass-wrap {
-        padding: 18px 16px 22px;
-        border-radius: 24px;
-      }
-    }
-
-    /* ===== Header / Nav ===== */
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: radial-gradient(circle at 30% 20%, #ffffff, #22c55e 42%, #064e3b);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 16px;
-      color: #022c22;
-      box-shadow: 0 0 24px rgba(34, 197, 94, 0.9);
-    }
-
-    .brand-text-main {
-      font-size: 14px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .brand-text-sub {
-      font-size: 13px;
-      color: var(--text-main);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    .nav-pill {
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      background: rgba(15, 23, 42, 0.8);
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: default;
-    }
-
-    .nav-link-btn {
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid transparent;
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 13px;
-      transition: var(--transition-fast);
-    }
-
-    .nav-link-btn:hover {
-      border-color: var(--accent);
-      background: rgba(22, 163, 74, 0.12);
-      color: #bbf7d0;
-    }
-
-    @media (max-width: 640px) {
-      .top-bar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .nav-links {
-        width: 100%;
-        justify-content: space-between;
-      }
-    }
-
-    /* ===== Main layout ===== */
-
-    .grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: 20px;
-    }
-
-    @media (max-width: 900px) {
-      .grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    /* ===== Left: Hero card ===== */
-
-    .hero-card {
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, var(--glass-bg), var(--glass-soft));
-      border: 1px solid var(--border-soft);
-      padding: 20px 20px 18px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background:
-        radial-gradient(circle at 0 0, rgba(34, 197, 94, 0.26), transparent 55%),
-        radial-gradient(circle at 80% 0, rgba(56, 189, 248, 0.2), transparent 55%);
-      opacity: 0.55;
-      mix-blend-mode: screen;
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .tag {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(148, 163, 184, 0.5);
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      background: rgba(15, 23, 42, 0.88);
-    }
-
-    .tag--accent {
-      border-color: rgba(34, 197, 94, 0.7);
-      background: rgba(22, 163, 74, 0.12);
-      color: #bbf7d0;
-    }
-
-    .hero-title {
-      font-size: clamp(26px, 4vw, 32px);
-      line-height: 1.15;
-      margin-bottom: 4px;
-    }
-
-    .hero-title span {
-      color: var(--accent);
-    }
-
-    .hero-subtitle {
-      font-size: 14px;
-      color: var(--text-muted);
-      max-width: 480px;
-    }
-
-    .hero-subtitle strong {
-      color: #e5e7eb;
-      font-weight: 500;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin: 18px 0 14px;
-      font-size: 13px;
-    }
-
-    .meta-block {
-      min-width: 160px;
-    }
-
-    .meta-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.11em;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-
-    .meta-value {
-      font-size: 13px;
-      color: var(--text-main);
-    }
-
-    .meta-value span {
-      color: #bbf7d0;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      border-radius: var(--radius-pill);
-      padding: 9px 16px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      background: transparent;
-      color: var(--text-main);
-      transition: var(--transition-fast);
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #022c22;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
-      font-weight: 500;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
-    }
-
-    .btn-ghost {
-      border-color: rgba(148, 163, 184, 0.55);
-      background: rgba(15, 23, 42, 0.85);
-      color: var(--text-muted);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      color: #bbf7d0;
-      background: rgba(22, 163, 74, 0.1);
-    }
-
-    .hero-note {
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--text-muted);
-      max-width: 520px;
-    }
-
-    .hero-note span {
-      color: var(--accent);
-    }
-
-    /* ===== Right: Cards column ===== */
-
-    .right-column {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .card {
-      border-radius: var(--radius-md);
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 14px 14px 12px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .card-title {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
-    }
-
-    .card-pill {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: #bbf7d0;
-      border: 1px solid rgba(34, 197, 94, 0.5);
-      white-space: nowrap;
-    }
-
-    /* Skills */
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    @media (max-width: 640px) {
-      .skills-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .skill-item {
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      background: rgba(15, 23, 42, 0.8);
-      padding: 6px 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .skill-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .skill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
-    }
-
-    .skill-level {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #9ca3af;
-    }
-
-    /* Roadmap */
-
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .timeline-row {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 10px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .timeline-marker {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      border: 2px solid var(--accent);
-      margin-top: 3px;
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
-    }
-
-    .timeline-body strong {
-      color: var(--text-main);
-      display: block;
-      margin-bottom: 1px;
-    }
-
-    .timeline-meta {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #6b7280;
-      margin-bottom: 2px;
-    }
-
-    /* Projects */
-
-    .projects {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
-    }
-
-    .project-card {
-      border-radius: 16px;
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.9));
-      padding: 9px 10px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .project-title {
-      font-size: 13px;
-      color: var(--text-main);
-      margin-bottom: 2px;
-    }
-
-    .project-tag {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: #a5f3fc;
-      margin-bottom: 4px;
-    }
-
-    .project-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: 5px;
-      font-size: 11px;
-    }
-
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #facc15;
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
-    }
-
-    /* Contact */
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .contact-item {
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      background: rgba(15, 23, 42, 0.85);
-      padding: 7px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      font-size: 12px;
-    }
-
-    .contact-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #6b7280;
-    }
-
-    .contact-value {
-      color: var(--text-main);
-      word-break: break-all;
-    }
-
-    .contact-value a {
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.5);
-    }
-
-    .contact-value a:hover {
-      color: #bbf7d0;
-      border-bottom-color: rgba(34, 197, 94, 0.7);
-    }
-
-    /* Footer quote */
-
-    .footer {
-      margin-top: 18px;
-      font-size: 11px;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    .footer span {
-      color: var(--accent);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe6eb; /* Soft pink background */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevent scrollbars when button moves */
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- Code Snippet 1: Container & Layout --- */
+        .question-container {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* Added to center perfectly */
+            transition: 0.2s;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .local-gif {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto 3rem auto;
+            pointer-events: none;
+            /* Placeholder styling if image fails */
+            min-height: 200px;
+            object-fit: contain;
+        }
+
+        .question {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        /* --- Code Snippet 2: Button Styling --- */
+        .btn {
+            /* position: absolute;  <-- We use relative by default so they sit side-by-side */
+            position: relative; 
+            border: none;
+            border-radius: 50px;
+            padding: 14px 24px;
+            font-family: "Poppins", sans-serif;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #ff54a4;
+            color: white;
+            /* transform: scale(1.05); <-- Moved to hover for better effect */
+            box-shadow: 0px 4px 15px rgba(255, 107, 129, 0.5);
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background-color: #ff3385;
+        }
+
+        /* Specific style for the No button to allow it to move freely later */
+        .btn.no-btn {
+            background-color: #ffffff;
+            color: #ff54a4;
+            border: 2px solid #ff54a4;
+        }
+        
+        .btn.no-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 600px) {
+            .question {
+                font-size: 2rem;
+            }
+            .local-gif {
+                max-width: 80%;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="shell">
-    <div class="glass-wrap">
 
-      <!-- Header -->
-      <header class="top-bar">
-        <div class="brand">
-          <div class="brand-logo">VC</div>
-          <div>
-            <div class="brand-text-main">Agriculture Portfolio</div>
-            <div class="brand-text-sub">Vedant Pradeep Choudhari</div>
-          </div>
+    <div class="question-container">
+        <!-- Using a cute placeholder gif URL -->
+        <img src="https://media.tenor.com/b1y875WkUjEAAAAi/bear-waving.gif" alt="Cute Bear" class="local-gif" id="mainGif">
+        
+        <div class="question" id="mainQuestion">
+            Will you be my Valentine?
         </div>
-        <nav class="nav-links">
-          <div class="nav-pill">Student · Nagpur · India</div>
-          <!-- TODO: replace # with your LinkedIn URL -->
-          <a href="#" class="nav-link-btn" target="_blank" rel="noreferrer">
-            <span>LinkedIn</span> ↗
-          </a>
-        </nav>
-      </header>
 
-      <main class="grid">
-        <!-- Left: Hero -->
-        <section class="hero-card">
-          <div class="hero-inner">
-            <div class="hero-tags">
-              <span class="tag tag--accent">B.Sc. Agriculture Aspirant</span>
-              <span class="tag">Future Agriculture Officer</span>
-              <span class="tag">Interested in Global Agri Careers</span>
-            </div>
+        <div class="button-container">
+            <button class="btn yes-btn" onclick="acceptProposal()">Yes</button>
+            <button class="btn no-btn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+        </div>
+    </div>
 
-            <h1 class="hero-title">
-              Vedant <span>Choudhari</span>
-            </h1>
+    <script>
+        const noBtn = document.querySelector('.no-btn');
+        const questionText = document.querySelector('.question');
+        const gifImage = document.querySelector('.local-gif');
+        const btnContainer = document.querySelector('.button-container');
 
-            <p class="hero-subtitle">
-              Aspiring <strong>Agriculture Professional</strong> building a strong base
-              in science, farming systems and technology to contribute to
-              <strong>sustainable and modern agriculture</strong> in India and abroad.
-            </p>
+        // Logic to make the "No" button run away
+        function moveButton() {
+            // Get window dimensions
+            const width = window.innerWidth;
+            const height = window.innerHeight;
 
-            <div class="hero-meta">
-              <div class="meta-block">
-                <div class="meta-label">Current focus</div>
-                <div class="meta-value">
-                  11th–12th (PCB) · Basics of agriculture · English improvement
-                </div>
-              </div>
-              <div class="meta-block">
-                <div class="meta-label">Long-term direction</div>
-                <div class="meta-value">
-                  <span>Agriculture Officer</span> · Agri-technology · International exposure
-                </div>
-              </div>
-            </div>
+            // Get button dimensions
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
 
-            <div class="hero-actions">
-              <!-- TODO: change href to your resume link when ready -->
-              <a href="#" class="btn btn-primary">
-                <span>Download Resume (soon)</span>
-              </a>
+            // Calculate new random position within safe bounds
+            // We use fixed positioning to break it out of the flex container
+            const newX = Math.random() * (width - btnWidth - 50) + 25;
+            const newY = Math.random() * (height - btnHeight - 50) + 25;
 
-              <a href="mailto:vedantchoudhari121208@gmail.com" class="btn btn-ghost">
-                <span>Contact via Email</span>
-              </a>
-            </div>
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+            
+            // Add a little rotation for fun
+            const rotate = (Math.random() * 30) - 15;
+            noBtn.style.transform = `scale(1.1) rotate(${rotate}deg)`;
+        }
 
-            <p class="hero-note">
-              Currently focusing on <span>science fundamentals, agriculture awareness,
-              and precision farming concepts</span>, while exploring long-term
-              pathways to build a stable career in agriculture and abroad.
-            </p>
-          </div>
-        </section>
+        // Logic for the "Yes" button
+        function acceptProposal() {
+            // Change text
+            questionText.innerHTML = "I knew it! ❤️";
+            
+            // Change GIF to a happy/kissing one
+            gifImage.src = "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif";
+            
+            // Hide the buttons
+            btnContainer.style.display = 'none';
 
-        <!-- Right: Detail cards -->
-        <aside class="right-column">
+            // Optional: Add confetti effect logic here if desired
+            createConfetti();
+        }
 
-          <!-- Skills -->
-          <section class="card">
-            <div class="card-header">
-              <h2 class="card-title">Core skills & interests</h2>
-              <div class="card-pill">Learning · In progress</div>
-            </div>
+        // Simple CSS confetti effect
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = ['#ff54a4', '#ff3385', '#fff', '#ffeb3b'][Math.floor(Math.random() * 4)];
+                confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+            }
 
-            <div class="skills-grid">
-              <div class="skill-item">
-                <div class="skill-label">
-                  <div class="skill-dot"></div>
-                  <span>Crop production basics</span>
-                </div>
-                <div class="skill-level">foundation</div>
-              </div>
+            // Inject keyframes for confetti
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes fall {
+                    to {
+                        transform: translateY(100vh) rotate(720deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>
 
-              <div class="skill-item">
-                <div class="skill-label">
-                  <div class="skill-dot"></div>
-                  <span>Soil & nutrient awareness</span>
-                </div>
-                <div class="skill-level">growing</div>
-              </div>
-
-              <div class="skill-item">
-                <div class="skill-label">
-                  <div class="skill-dot"></div>
-                  <span>Sustainable farming mindset</span>
-                </div>
-                <div class="skill-level">strong</div>
-              </div>
-
-              <div class="skill-item">
-                <div class="skill-label">
-                  <div class="skill-dot"></div>
-                  <span>Agri-technology interest</span>
-                </div>
-                <div class="skill-level">high</div>
-              </div>
-
-              <div class="skill-item">
-                <div class="skill-label">
-                  <div class="skill-dot"></div>
-                  <span>Farm management basics</span>
-                </div>
-                <div class="skill-level">early</div>
-              </div>
-
-              <div class="skill-item">
-                <div class="skill-label">
-                  <div class="skill-dot"></div>
-                  <span>English & communication</span>
-                </div>
-                <div class="skill-level">improving</div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Roadmap -->
-          <section class="card">
-            <div class="card-header">
-              <h2 class="card-title">Roadmap & direction</h2>
-              <div class="card-pill">2025 → future</div>
-            </div>
-
-            <div class="timeline">
-              <div class="timeline-row">
-                <div class="timeline-marker"></div>
-                <div class="timeline-body">
-                  <div class="timeline-meta">Now · Student</div>
-                  <strong>Strengthen 11th & 12th (PCB) foundation</strong>
-                  Focus on understanding science clearly to support future
-                  agriculture studies and exams.
-                </div>
-              </div>
-
-              <div class="timeline-row">
-                <div class="timeline-marker"></div>
-                <div class="timeline-body">
-                  <div class="timeline-meta">Next step</div>
-                  <strong>Pursue B.Sc. Agriculture</strong>
-                  Build knowledge in crop science, soil, irrigation, agribusiness
-                  and farm mechanisation with a clear career strategy.
-                </div>
-              </div>
-
-              <div class="timeline-row">
-                <div class="timeline-marker"></div>
-                <div class="timeline-body">
-                  <div class="timeline-meta">During degree</div>
-                  <strong>Internships & on-ground experience</strong>
-                  Look for farm visits, agri-startups, research exposure and
-                  projects connected to precision and smart farming.
-                </div>
-              </div>
-
-              <div class="timeline-row">
-                <div class="timeline-marker"></div>
-                <div class="timeline-body">
-                  <div class="timeline-meta">Long-term</div>
-                  <strong>Competitive exams & global opp
